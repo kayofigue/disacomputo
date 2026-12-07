@@ -1,0 +1,430 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --background: #030712;
+  --foreground: #f1f5f9;
+  --card-bg: rgba(10, 16, 32, 0.85);
+  --card-border: rgba(56, 189, 248, 0.2);
+  --nav-text: #94a3b8;
+  --nav-active-text: #00d2ff;
+  --primary: #00d2ff;
+  --secondary: #a855f7;
+  --success: #10b981;
+  --accent: #38bdf8;
+  --primary-glow: rgba(0, 210, 255, 0.45);
+  --secondary-glow: rgba(168, 85, 247, 0.35);
+}
+
+[data-theme='dark'], html.dark {
+  color-scheme: dark;
+  --background: #030712;
+  --foreground: #f1f5f9;
+  --card-bg: rgba(10, 16, 32, 0.88);
+  --card-border: rgba(56, 189, 248, 0.2);
+  --nav-text: #94a3b8;
+  --nav-active-text: #00d2ff;
+  --primary-glow: rgba(0, 210, 255, 0.45);
+  --secondary-glow: rgba(168, 85, 247, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background-color: #030712;
+  color: #f1f5f9;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: #030712;
+  color: #f1f5f9;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Touch targets and mobile accessibility */
+a, button, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .tilt-card:hover {
+    transform: none !important;
+  }
+  .hover-lift:hover {
+    transform: none !important;
+  }
+  .hover-lift:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ===== GRADIENTES METÁLICOS Y CÓSMICOS (LOGO ALIAN) ===== */
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #00f2fe 0%, #0284c7 45%, #1e40af 100%);
+  position: relative;
+}
+
+.bg-gradient-secondary {
+  background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #4338ca 100%);
+}
+
+.bg-gradient-dark {
+  background: linear-gradient(145deg, #0d1527 0%, #060a16 100%);
+}
+
+/* ===== FONDO DEL INFINITO Y ESPACIO PROFUNDO ===== */
+.bg-gradient-mesh,
+.bg-gradient-mesh-light,
+.bg-infinity-space {
+  background-color: #030712;
+  background-image:
+    radial-gradient(ellipse 90% 50% at 50% -15%, rgba(0, 210, 255, 0.16) 0%, transparent 70%),
+    radial-gradient(circle 600px at 85% 20%, rgba(168, 85, 247, 0.13) 0%, transparent 60%),
+    radial-gradient(circle 500px at 15% 65%, rgba(37, 99, 235, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(6, 182, 212, 0.10) 0%, transparent 70%);
+}
+
+.stars-overlay {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, rgba(0, 242, 254, 0.8), rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, rgba(168, 85, 247, 0.8), rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 230px 190px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 310px 80px, rgba(56, 189, 248, 0.8), rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 350px 350px;
+}
+
+/* ===== ANIMATED GRADIENT TEXT: CROMO, CIAN Y VIOLETA ALIAN ===== */
+.text-gradient-animated {
+  color: #38bdf8;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient-animated {
+    background: linear-gradient(90deg, #f8fafc 0%, #00f2fe 25%, #818cf8 50%, #c084fc 75%, #00f2fe 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 5s linear infinite;
+  }
+}
+
+.text-gradient-silver {
+  color: #e2e8f0;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .text-gradient-silver {
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 55%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+/* ===== PANELES DE TITANIO METÁLICO (GLASSMORPHISM OPTIMIZADO PARA ANDROID) ===== */
+.glass-panel,
+.glass-panel-light {
+  background: linear-gradient(145deg, rgba(13, 21, 38, 0.88) 0%, rgba(6, 11, 24, 0.94) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 768px) {
+  .glass-panel,
+  .glass-panel-light {
+    background: linear-gradient(145deg, rgba(13, 21, 38, 0.94) 0%, rgba(6, 11, 24, 0.97) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+.glass-panel:hover,
+.glass-panel-light:hover {
+  border-color: rgba(0, 210, 255, 0.35);
+  box-shadow: 0 12px 35px -8px rgba(0, 210, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ===== GLOW EFFECTS ===== */
+.glow-primary {
+  box-shadow: 0 0 22px rgba(0, 210, 255, 0.32), 0 0 44px rgba(0, 210, 255, 0.14);
+}
+
+.glow-primary:hover {
+  box-shadow: 0 0 32px rgba(0, 210, 255, 0.52), 0 0 64px rgba(0, 210, 255, 0.24);
+}
+
+.glow-secondary:hover {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.45);
+}
+
+.glow-text {
+  text-shadow: 0 0 25px rgba(0, 210, 255, 0.6);
+}
+
+/* Aura del infinito (posicionamiento absoluto correcto dentro de contenedores relative) */
+.infinity-halo {
+  position: absolute;
+  inset: -12px;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.24) 0%, rgba(168, 85, 247, 0.14) 52%, transparent 72%);
+  filter: blur(20px);
+  z-index: 0;
+  pointer-events: none;
+  animation: pulse-halo 6s ease-in-out infinite;
+}
+
+@keyframes pulse-halo {
+  0%, 100% { opacity: 0.55; transform: scale(0.98); }
+  50% { opacity: 0.9; transform: scale(1.04); }
+}
+
+/* ===== ANIMATED INFINITY GRID (ESPACIO-TIEMPO) ===== */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 255, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.grid-bg-animated {
+  background-image:
+    linear-gradient(rgba(0, 210, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 210, 255, 0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: grid-move 25s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .grid-bg-animated {
+    animation: none;
+  }
+}
+
+@keyframes grid-move {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+/* ===== PATRÓN DE CONSTELACIÓN DE PUNTOS ===== */
+.dot-pattern {
+  background-image: radial-gradient(circle, rgba(0, 210, 255, 0.15) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+}
+
+/* ===== ANIMACIONES SUAVES DE LEVITACIÓN ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float 9s ease-in-out infinite;
+}
+
+/* ===== PULSE GLOW METÁLICO ===== */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(0, 210, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 210, 255, 0.6), 0 0 50px rgba(168, 85, 247, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3.5s ease-in-out infinite;
+}
+
+/* ===== FADE IN UP (sin parpadeo inicial en móvil) ===== */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+/* ===== TARJETA CON BORDE METÁLICO CROMO ===== */
+.metallic-border {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.26);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.metallic-border:hover {
+  border-color: rgba(0, 210, 255, 0.45);
+  border-top-color: rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 14px 40px -10px rgba(0, 210, 255, 0.22);
+}
+
+.gradient-border {
+  position: relative;
+  background: linear-gradient(145deg, rgba(13, 21, 38, 0.9) 0%, rgba(6, 11, 24, 0.95) 100%);
+  border-radius: 1rem;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(0, 210, 255, 0.5) 40%, rgba(168, 85, 247, 0.35) 75%, rgba(255, 255, 255, 0.1) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ===== TILT CARD 3D ===== */
+.tilt-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform-style: preserve-3d;
+}
+
+.tilt-card:hover {
+  transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+}
+
+/* ===== SCROLL PROGRESS BAR: DEGRADADO CIAN A VIOLETA ===== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #00f2fe 0%, #3b82f6 50%, #a855f7 100%);
+  z-index: 100;
+  transition: width 0.1s ease;
+  box-shadow: 0 0 10px rgba(0, 242, 254, 0.7);
+}
+
+/* ===== CURSOR INTERMITENTE ===== */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: #00d2ff;
+  font-weight: 300;
+}
+
+/* ===== LÍNEAS DE FLUJO DE PROCESOS ===== */
+@keyframes flow-dash {
+  to { stroke-dashoffset: -20; }
+}
+
+.flow-line {
+  stroke-dasharray: 6 4;
+  animation: flow-dash 1s linear infinite;
+}
+
+/* ===== REVEAL ON SCROLL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== HOVER LIFT CON HALO CIAN ===== */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px -10px rgba(0, 210, 255, 0.22), 0 0 20px rgba(168, 85, 247, 0.12);
+  border-color: rgba(0, 210, 255, 0.45);
+}
+
+/* ===== BOTÓN NEÓN METÁLICO ===== */
+.btn-neon {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-neon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-neon:hover::after {
+  left: 100%;
+}
+
+.btn-neon:hover {
+  box-shadow: 0 6px 28px rgba(0, 210, 255, 0.55), 0 0 15px rgba(168, 85, 247, 0.3);
+}
+
+/* ===== CONIC SPIN ===== */
+@keyframes conic-spin {
+  to { transform: rotate(360deg); }
+}
+
+.conic-spin {
+  animation: conic-spin 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .grid-bg-animated,
+  .text-gradient-animated,
+  .infinity-halo {
+    animation: none !important;
+  }
+}
