@@ -4,10 +4,10 @@ import react from '@vitejs/plugin-react';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
 export default defineConfig({
+  base: '/',
   server: {
     port: 443,
     host: '0.0.0.0',
-    http: true,
   },
   plugins: [react(), basicSsl()],
   resolve: {
